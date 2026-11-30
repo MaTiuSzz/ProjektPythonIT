@@ -1,5 +1,11 @@
 # Notatka od osoby B (API) dla osoby A i jej asystenta AI
 
+> **Aktualizacja 29.11.2026:** ta notatka opisuje pierwszą wersję API (FastAPI + PostgreSQL) i jest już nieaktualna.
+> API zostało przepisane na **Flask + MySQL** (`api/app.py`), zgodnie z prezentacją i zmianami osoby A na `main`.
+> Endpointy, kody odpowiedzi i zachowanie zostały takie same, z dwiema różnicami: błędy mają format `{"detail": "..."}`
+> (opis tekstem, a nie listą z Pydantica), a Swaggera nie ma, więc API testujemy w Postmanie.
+> Aktualny opis jest w `api/README.md`. Uwagi 1–3 poniżej (duplikaty, `vehicle_id`, rozmiar historii) nadal są aktualne.
+
 Stan na 20.11.2026. Kontekst: projekt "System zarządzania flotą pojazdów" (temat 12, Python w zastosowaniach IT, PW). Osoba A = dane i infrastruktura (compose, broker, symulator, ingestor, init.sql). Osoba B = API i frontend. Prezentacja przebiegu prac: wtorek 24.11.
 
 ## Co zrobiła osoba B

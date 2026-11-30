@@ -79,7 +79,10 @@ Wymagany jest Docker Desktop. Do pracy lokalnej w PyCharmie używamy Pythona 3.1
 docker compose up --build
 ```
 
-To uruchamia broker, bazę, symulator i ingestor. Co sprawdzić:
+To uruchamia broker, bazę, symulator, ingestor i API. Co sprawdzić:
+
+- **Mapa na żywo:** otwórz w przeglądarce **http://localhost:8000** (auta przesuwają się co ok. 2 s, kliknięcie auta pokazuje jego trasę z ostatnich 10 minut).
+- **REST API:** np. http://localhost:8000/vehicles albo http://localhost:8000/positions/latest. Do Postmana: zaimportuj `docs/postman/flota_api.postman_collection.json` i kliknij *Run collection* (13 zapytań z testami).
 
 - **Logi symulatora:** `docker compose logs -f simulator` (co sekundę wiadomość "wysłano 5 pozycji").
 - **Logi ingestora:** `docker compose logs -f ingestor` (co kilka sekund "zapisano N pozycji").
@@ -103,6 +106,7 @@ Praca na osobnych branchach (`feature/...`), zmiany do `main` przez Pull Request
 
 - [x] Szkielet repozytorium, docker-compose (broker + baza), schemat bazy, symulator
 - [x] Ingestor (MQTT → baza)
-- [ ] REST API
-- [ ] Mapa na żywo
-- [ ] Testy i dokumentacja
+- [x] REST API (Flask)
+- [x] Mapa na żywo (Leaflet)
+- [x] Kolekcja testów API do Postmana
+- [ ] Test całości na zajęciach, slajdy
