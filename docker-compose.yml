@@ -63,16 +63,23 @@ services:
         condition: service_healthy   # czekaj, aż baza przejdzie healthcheck, czyli ma już tabele
     restart: unless-stopped          # jeśli program się wysypie, Docker uruchomi go ponownie
 
-  # TODO (osoba B): REST API (Flask) - udostępnia dane z bazy (i serwuje frontend).
-  # api:
-  #   build: ./api
-  #   ports:
-  #     - "8000:8000"
-  #   environment:
-  #     DB_HOST: mysql
-  #   depends_on:
-  #     mysql:
-  #       condition: service_healthy
+  # REST API (Flask) - udostępnia dane z bazy jako JSON i serwuje mapę (frontend/).
+  api:
+    build:
+      context: .                     # budujemy z głównego folderu, bo obraz potrzebuje też frontend/ (mapa)
+      dockerfile: api/Dockerfile     # przepis na obraz
+    container_name: fleet-api
+    ports:
+      - "8000:8000"                  # mapa: http://localhost:8000, API: np. http://localhost:8000/vehicles
+    environment:
+      DB_HOST: mysql                 # adres bazy = nazwa usługi "mysql"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-fleet}
+      MYSQL_USER: ${MYSQL_USER:-fleet}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-fleet_dev_pass}
+    depends_on:
+      mysql:
+        condition: service_healthy   # czekaj, aż baza przejdzie healthcheck, czyli ma już tabele
+    restart: unless-stopped
 
 volumes:
   mysqldata:

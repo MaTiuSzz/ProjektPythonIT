@@ -1,0 +1,84 @@
+/* Wygląd strony z mapą: panel z listą aut po lewej, mapa na resztę ekranu. */
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #1f2933;
+}
+
+body { display: flex; }
+
+#panel {
+    width: 300px;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f5f7fa;
+    border-right: 1px solid #d9e2ec;
+}
+
+#panel h1 { margin: 0 0 8px; font-size: 20px; }
+
+#map { flex: 1; }
+
+/* Napis o stanie połączenia z API. */
+.status { margin: 0 0 12px; font-size: 13px; color: #52606d; }
+.status.error { color: #c62828; font-weight: 600; }
+
+.hint { font-size: 12px; color: #7b8794; }
+
+/* Lista aut. */
+#vehicle-list { list-style: none; margin: 0; padding: 0; }
+
+#vehicle-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    margin-bottom: 6px;
+    background: #fff;
+    border: 1px solid #d9e2ec;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#vehicle-list li:hover { border-color: #9fb3c8; }
+#vehicle-list li.selected { border-color: #1f2933; box-shadow: 0 0 0 1px #1f2933; }
+
+.dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+.vehicle-info { font-size: 13px; line-height: 1.35; }
+.vehicle-info strong { font-size: 14px; }
+.vehicle-info .muted { color: #7b8794; }
+
+/* Znacznik auta na mapie: kółko ze strzałką pokazującą kierunek jazdy. */
+.vehicle-marker { background: none; border: none; }
+
+.vehicle-marker .arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.vehicle-marker .label {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 5px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 3px;
+}

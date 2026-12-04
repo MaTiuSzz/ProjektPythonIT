@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flota pojazdów: mapa na żywo</title>
+
+    <!-- Leaflet: biblioteka do map (CSS i JS z CDN, potrzebny internet). -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Panel z listą aut po lewej stronie. -->
+    <aside id="panel">
+        <h1>Flota pojazdów</h1>
+        <p id="status" class="status">Łączę z API...</p>
+        <ul id="vehicle-list"></ul>
+        <p class="hint">Kliknij auto na liście albo na mapie, żeby zobaczyć jego trasę z ostatnich 10 minut.</p>
+    </aside>
+
+    <!-- Tu Leaflet narysuje mapę. -->
+    <main id="map"></main>
+
+    <script src="map.js"></script>
+</body>
+</html>
