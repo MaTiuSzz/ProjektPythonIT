@@ -1,0 +1,453 @@
+{
+  "info": {
+    "name": "Flota pojazdów - REST API",
+    "description": "Zapytania do API systemu zarządzania flotą. Uruchom całość (docker compose up --build -d), potem w Postmanie: Run collection. Zapytania idą po kolei: dodają pojazd testowy, zmieniają go i usuwają.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"status ok\", () => pm.expect(pm.response.json().status).to.eql(\"ok\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Lista pojazdów",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Jest lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Jeden pojazd",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Pojazd nr 1\", () => pm.expect(pm.response.json().id).to.eql(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles",
+            "1"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Nieistniejący pojazd (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles/9999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles",
+            "9999"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Dodaj pojazd",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 201\", () => pm.response.to.have.status(201));",
+              "const v = pm.response.json();",
+              "pm.test(\"Ma nadany numer\", () => pm.expect(v.id).to.be.a(\"number\"));",
+              "pm.collectionVariables.set(\"newId\", v.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles"
+          ]
+        },
+        "description": "Numer nowego pojazdu zapisuje się w zmiennej {{newId}} i używają go kolejne zapytania.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plate\": \"WX 10099\",\n  \"name\": \"Testowy Z\",\n  \"model\": \"Fiat Ducato\",\n  \"status\": \"active\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ta sama tablica drugi raz (409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plate\": \"WX 10099\",\n  \"name\": \"Testowy Z\",\n  \"model\": \"Fiat Ducato\",\n  \"status\": \"active\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Złe dane (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 422\", () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plate\": \"\",\n  \"name\": \"X\",\n  \"status\": \"zepsuty\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Zmień pojazd",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Status zmieniony\", () => pm.expect(pm.response.json().status).to.eql(\"maintenance\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles/{{newId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles",
+            "{{newId}}"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plate\": \"WX 10099\",\n  \"name\": \"Testowy Z\",\n  \"model\": \"Fiat Ducato\",\n  \"status\": \"maintenance\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ostatnie pozycje (dla mapy)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Jest lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/positions/latest",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "positions",
+            "latest"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Historia pojazdu",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles/1/history?from=2026-01-01T00:00:00Z",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles",
+            "1",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "2026-01-01T00:00:00Z"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Historia: from po to (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 422\", () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles/1/history?from=2030-01-01T00:00:00Z&to=2020-01-01T00:00:00Z",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles",
+            "1",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "2030-01-01T00:00:00Z"
+            },
+            {
+              "key": "to",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Usuń pojazd",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles/{{newId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles",
+            "{{newId}}"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Usuń drugi raz (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kod 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicles/{{newId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicles",
+            "{{newId}}"
+          ]
+        },
+        "description": ""
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "newId",
+      "value": ""
+    }
+  ]
+}

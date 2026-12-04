@@ -1,0 +1,9 @@
+# Pliki, których Docker NIE kopiuje przy budowaniu obrazu z głównego folderu (usługa api).
+# Dzięki temu budowanie jest szybsze, a do obrazu nie trafia np. plik .env z hasłami.
+.git
+.idea
+.venv
+**/__pycache__
+**/.pytest_cache
+.env
+docs
